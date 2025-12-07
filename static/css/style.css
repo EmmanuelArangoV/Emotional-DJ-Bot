@@ -1,0 +1,253 @@
+/* Fuente Google */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1DB954;
+    --bg: #121212;
+    --card: #181818;
+    --border: #333;
+    --text: #fff;
+    --text-light: #b3b3b3;
+}
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Layout general */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+/* Main centrado */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Tarjeta de input */
+.input-section {
+    width: 100%;
+    max-width: 520px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 20px;
+}
+
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+/* Formulario */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #202020;
+    color: var(--text);
+    resize: none;
+    min-height: 90px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.textarea::placeholder {
+    color: var(--text-light);
+}
+
+.textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Botones */
+.btn {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #000;
+}
+
+.btn-spotify {
+    background: var(--primary);
+    color: #000;
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* Loader */
+.loader {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(0,0,0,0.3);
+    border-top-color: #000;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Resultados */
+.result-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.result-container {
+    width: 100%;
+    max-width: 520px;
+}
+
+/* Estado vacío centrado y que desaparece al mostrar resultado */
+.empty-state {
+    width: 100%;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+    padding: 24px 8px;
+}
+
+.result-container:not(.hidden) + .empty-state {
+    display: none;
+}
+
+/* Tarjeta éxito */
+.success-card {
+    background: var(--card);
+}
+
+.emotion-message {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #202633;
+    border-left: 3px solid var(--primary);
+}
+
+.emotion-message p {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Canción */
+.track-card {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+.track-cover {
+    width: 110px;
+    height: 110px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.track-info {
+    flex: 1;
+}
+
+.track-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.track-artist {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* Error */
+.error {
+    background: #2a1515;
+    border-left: 3px solid #e53935;
+    margin-bottom: 12px;
+}
+
+.error p {
+    color: #ffcdd2;
+    font-size: 14px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 16px 0;
+    font-size: 12px;
+    color: var(--text-light);
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container { padding: 16px; }
+    .track-card { flex-direction: column; text-align: center; }
+    .track-cover { width: 100px; height: 100px; }
+}

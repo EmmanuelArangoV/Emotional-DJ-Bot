@@ -1,0 +1,29 @@
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Config local
+.env
+*.env
+
+# Logs y temporales
+*.log
+*.tmp
+*.swp
+
+# IDEs / herramientas
+.vscode/
+.idea/
+.DS_Store
+
+# Flask/Gradio/Build
+instance/
+build/
+dist/
